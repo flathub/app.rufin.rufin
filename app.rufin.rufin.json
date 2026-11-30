@@ -156,8 +156,8 @@
                 {
                     "type": "git",
                     "url": "https://github.com/rufin-app/rufin.git",
-                    "tag": "v0.20.0",
-                    "commit": "afda47f2bae71ccfb3d2b05f81c95e75d1e5c0c9"
+                    "tag": "v0.21.0",
+                    "commit": "0f61c246180d94bdf60119e294ee1312f7b60cea"
                 },
                 "cargo-sources.json"
             ]
