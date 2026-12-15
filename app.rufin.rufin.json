@@ -20,7 +20,8 @@
         "--socket=fallback-x11",
         "--socket=wayland",
         "--socket=pulseaudio",
-        "--device=dri",
+        "--device=all",
+        "--own-name=org.freedesktop.ReserveDevice1.*",
         "--talk-name=org.kde.StatusNotifierWatcher",
         "--filesystem=xdg-run/app/com.discordapp.Discord:create"
     ],
@@ -102,31 +103,13 @@
             ]
         },
         {
-            "name": "chromaprint",
-            "buildsystem": "cmake-ninja",
-            "config-opts": [
-                "-DCMAKE_INSTALL_LIBDIR=lib",
-                "-DBUILD_TESTS=OFF",
-                "-DBUILD_TOOLS=OFF",
-                "-DFFT_LIB=avtx"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://github.com/acoustid/chromaprint/archive/refs/tags/v1.6.0.tar.gz",
-                    "sha256": "65bfce4a35b2e673dbcda917b6aa577e2f145cf805243d19e6a50fea2a520c2a"
-                }
-            ]
-        },
-        {
             "name": "gstreamer-openmpt-gme",
             "buildsystem": "meson",
             "config-opts": [
                 "-Dauto_features=disabled",
                 "-Dgme=enabled",
                 "-Dopenmpt=enabled",
-                "-Dbs2b=enabled",
-                "-Dchromaprint=enabled"
+                "-Dbs2b=enabled"
             ],
             "cleanup": [
                 "/lib/libgst*",
@@ -147,7 +130,7 @@
                 "install -Dm644 cargo/config .cargo/config.toml",
                 "cp packaging/linux/Cargo.toml packaging/linux/Cargo.lock .",
                 "cargo fetch --locked --offline --manifest-path Cargo.toml --verbose",
-                "cmake -S . -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/app -DRUFIN_BUILD_IDENTITY=stable -DRUFIN_CARGO_FROZEN=ON",
+                "cmake -S . -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/app -DRUFIN_BUILD_IDENTITY=stable -DRUFIN_PACKAGE=Flatpak -DRUFIN_CARGO_FROZEN=ON",
                 "cmake --build build-cmake --target rufin",
                 "cmake --install build-cmake",
                 "gtk4-update-icon-cache -f -t /app/share/icons/hicolor"
@@ -156,8 +139,8 @@
                 {
                     "type": "git",
                     "url": "https://github.com/rufin-app/rufin.git",
-                    "tag": "v0.21.0",
-                    "commit": "0f61c246180d94bdf60119e294ee1312f7b60cea"
+                    "tag": "v0.22.0",
+                    "commit": "6a04f8a6daffe5c10b5d846943567a27f9ec00a8"
                 },
                 "cargo-sources.json"
             ]
