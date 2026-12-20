@@ -130,7 +130,7 @@
                 "install -Dm644 cargo/config .cargo/config.toml",
                 "cp packaging/linux/Cargo.toml packaging/linux/Cargo.lock .",
                 "cargo fetch --locked --offline --manifest-path Cargo.toml --verbose",
-                "cmake -S . -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/app -DRUFIN_BUILD_IDENTITY=stable -DRUFIN_PACKAGE=Flatpak -DRUFIN_CARGO_FROZEN=ON",
+                "cmake -S . -B build-cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/app -DRUFIN_BUILD_IDENTITY=stable -DRUFIN_PACKAGE=Flathub -DRUFIN_CARGO_FROZEN=ON",
                 "cmake --build build-cmake --target rufin",
                 "cmake --install build-cmake",
                 "gtk4-update-icon-cache -f -t /app/share/icons/hicolor"
@@ -139,10 +139,31 @@
                 {
                     "type": "git",
                     "url": "https://github.com/rufin-app/rufin.git",
-                    "tag": "v0.22.0",
-                    "commit": "6a04f8a6daffe5c10b5d846943567a27f9ec00a8"
+                    "tag": "v0.23.0",
+                    "commit": "cc1a933c9d224f0b9fdea66ef067afb7fa0b371d"
                 },
                 "cargo-sources.json"
+            ]
+        },
+        {
+            "name": "toolkit-translations",
+            "buildsystem": "simple",
+            "build-commands": [
+                "for catalog in /app/share/locale/*/LC_MESSAGES/rufin.mo; do messages=$(dirname \"$catalog\"); locale=$(basename \"$(dirname \"$messages\")\"); for source in gtk:gtk40 libadwaita:libadwaita; do po=\"${source%%:*}/po/$locale.po\"; if [ -f \"$po\" ]; then msgfmt -o \"$messages/${source#*:}.mo\" \"$po\"; fi; done; done"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://download.gnome.org/sources/gtk/4.24/gtk-4.24.2.tar.xz",
+                    "sha256": "05561abc25d1b1400136bf79ab68830cb4b053d1922ae97e551b3f19755bf3cb",
+                    "dest": "gtk"
+                },
+                {
+                    "type": "archive",
+                    "url": "https://download.gnome.org/sources/libadwaita/1.10/libadwaita-1.10.0.tar.xz",
+                    "sha256": "b1bf56239269d101a6391ad4553c910eff9cc6170b803916405477ef60a66c84",
+                    "dest": "libadwaita"
+                }
             ]
         }
     ]
